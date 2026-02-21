@@ -1,0 +1,99 @@
+<div class="add-container">
+
+  <h2>Add Inventory</h2>
+
+  <form [formGroup]="inventoryForm" (ngSubmit)="submit()">
+
+    <!-- BASIC INFORMATION -->
+    <div class="section">
+      <h3>Basic Information</h3>
+
+      <div class="form-grid">
+
+        <div class="form-field">
+          <label>Location Name *</label>
+          <input type="text" formControlName="locationName" />
+        </div>
+
+        <div class="form-field">
+          <label>City *</label>
+          <input type="text" formControlName="city" />
+        </div>
+
+        <div class="form-field">
+          <label>Media Type *</label>
+          <select formControlName="mediaType">
+            <option value="">Select</option>
+            <option value="OOH">OOH</option>
+            <option value="DOOH">DOOH</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Size *</label>
+          <input type="text" formControlName="size" />
+        </div>
+
+        <div class="form-field">
+          <label>Daily Traffic *</label>
+          <input type="number" formControlName="dailyTraffic" />
+        </div>
+
+        <div class="form-field">
+          <label>Price per Week *</label>
+          <input type="number" formControlName="pricePerWeek" />
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DOCUMENT SECTION -->
+    <div class="section" formArrayName="assets">
+      <h3>Required Documents</h3>
+
+      <div
+        class="asset-card"
+        *ngFor="let asset of assets.controls; let i = index"
+        [formGroupName]="i">
+
+        <div class="asset-header">
+          <span>
+            {{ asset.get('label')?.value }}
+          </span>
+
+          <span
+            *ngIf="asset.get('isRequired')?.value"
+            class="required-badge">
+            Required
+          </span>
+        </div>
+
+        <div class="file-row">
+          <input
+            type="file"
+            (change)="onFileSelect($event, i)" />
+
+          <span class="file-name"
+                *ngIf="asset.get('file')?.value">
+            {{ asset.get('file')?.value?.name }}
+          </span>
+        </div>
+
+        <div class="error"
+             *ngIf="asset.get('file')?.invalid && asset.get('file')?.touched">
+          This document is required
+        </div>
+
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      class="submit-btn"
+      [disabled]="inventoryForm.invalid">
+      Submit Inventory
+    </button>
+
+  </form>
+
+</div>

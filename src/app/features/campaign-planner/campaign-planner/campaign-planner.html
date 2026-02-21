@@ -1,0 +1,107 @@
+<div class="planner-container">
+
+  <!-- FILTER SECTION -->
+  <form [formGroup]="filterForm" class="filter-panel">
+
+    <h2>Filters</h2>
+
+    <div class="filter-grid">
+
+      <div>
+        <label>City</label>
+        <input type="text" formControlName="city" placeholder="Enter city" />
+      </div>
+
+      <div>
+        <label>Media Type</label>
+        <select formControlName="mediaType">
+          <option value="">All</option>
+          <option value="OOH">OOH</option>
+          <option value="DOOH">DOOH</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Min Budget</label>
+        <input type="number" formControlName="minBudget" />
+      </div>
+
+      <div>
+        <label>Max Budget</label>
+        <input type="number" formControlName="maxBudget" />
+      </div>
+
+      <div>
+        <label>Min Traffic</label>
+        <input type="number" formControlName="minTraffic" />
+      </div>
+
+      <div>
+        <label>Max Traffic</label>
+        <input type="number" formControlName="maxTraffic" />
+      </div>
+
+      <div class="full-width">
+        <label>Search Location</label>
+        <input type="text" formControlName="search" placeholder="Search by location name" />
+      </div>
+
+    </div>
+
+  </form>
+
+
+  <!-- INVENTORY LIST -->
+  <div class="inventory-section">
+
+    <h2>Available Inventory</h2>
+
+    <div class="inventory-grid">
+
+      <div
+        class="inventory-card"
+        *ngFor="let item of filteredInventory$ | async; trackBy: trackById">
+
+        <h3>{{ item.locationName }}</h3>
+
+        <p><strong>City:</strong> {{ item.city }}</p>
+        <p><strong>Media Type:</strong> {{ item.mediaType }}</p>
+        <p><strong>Size:</strong> {{ item.size }}</p>
+        <p><strong>Daily Traffic:</strong> {{ item.dailyTraffic }}</p>
+        <p><strong>Price / Week:</strong> ₹ {{ item.pricePerWeek }}</p>
+
+        <button (click)="addToPlan(item)">
+          Add to Plan
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+<!-- PLAN SUMMARY -->
+<div class="plan-summary">
+
+  <h2>Plan Summary</h2>
+
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <h3>Total Screens</h3>
+      <p>{{ totalScreens$ | async }}</p>
+    </div>
+
+    <div class="summary-card">
+      <h3>Estimated Weekly Cost</h3>
+      <p>₹ {{ weeklyCost$ | async }}</p>
+    </div>
+
+    <div class="summary-card">
+      <h3>Estimated Total Impressions</h3>
+      <p>{{ totalImpressions$ | async }}</p>
+    </div>
+
+  </div>
+
+</div>
+</div>
